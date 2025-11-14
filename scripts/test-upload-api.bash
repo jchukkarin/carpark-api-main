@@ -1,6 +1,7 @@
 #!/bin/bash
+SCRIPT_DIR="$(dirname "$0")"
+. "$SCRIPT_DIR/../export-dev.bash"
 
-. ./export-dev.bash
 FILE_TO_UPLOAD="/d/LPR/Feb_2_2020/2020-02-18/0715327008_1R2005.jpg"
 
 REF_ID=$(date +"%s")
@@ -17,4 +18,4 @@ curl -v -X POST ${UPLOAD_ENDPOINT} -u ${AUTH_USER}:${AUTH_PASSWORD_UPLOADER} -F 
    -H "Prom-Company: ${COMPANY_ID}" \
    -H "Prom-Branch: ${BRANCH_ID}" \
    -H "Prom-Equipment-ID: ${EQUIPMENT_ID}" \
-   -H "Prom-Upload-User: ${AUTH_USER}" \
+   -H "Prom-Upload-User: ${AUTH_USER}"

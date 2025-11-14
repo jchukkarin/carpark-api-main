@@ -1,6 +1,6 @@
 #!/bin/bash
-
-. ./export.bash
+SCRIPT_DIR="$(dirname "$0")"
+. "$SCRIPT_DIR/../export.bash"
 
 APIKEY=demo-api-key
 DAT_TEMPLATE=template.json

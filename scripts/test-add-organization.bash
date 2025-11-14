@@ -1,6 +1,6 @@
 #!/bin/bash
-
-. ./export-dev.bash
+SCRIPT_DIR="$(dirname "$0")"
+. "$SCRIPT_DIR/../export-dev.bash"
 
 DAT_TEMPLATE=template.json
 
@@ -16,8 +16,6 @@ curl -s -X POST ${ENDPOINT_ADD_ORG} -u ${AUTH_USER}:${AUTH_PASSWORD_GLB} \
     -d "@${DAT_TEMPLATE}" \
     -H "Content-Type: application/json"
 
-#####
-
 cat << EOF > ${DAT_TEMPLATE}
 {
   "UserId": "5603e669-ec83-4015-83f8-cb67c3e80954",
@@ -28,7 +26,7 @@ cat << EOF > ${DAT_TEMPLATE}
 EOF
 
 ENDPOINT_ADD_ORG_USER=http://localhost:5186/api/Organization/org/global/action/AdminAddUserToOrganization
+
 curl -s -X POST ${ENDPOINT_ADD_ORG_USER} -u ${AUTH_USER}:${AUTH_PASSWORD_GLB} \
     -d "@${DAT_TEMPLATE}" \
     -H "Content-Type: application/json"
-
